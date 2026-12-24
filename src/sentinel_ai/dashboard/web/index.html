@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Sentinel AI</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="login" class="login-shell">
+    <div class="login-card"><div class="brand-mark">S</div><p class="eyebrow">SENTINEL AI</p><h1>Sign in to your workspace</h1><p class="muted">Enter the dashboard access token configured on this machine.</p>
+      <form id="login-form"><label for="token">Access token</label><input id="token" type="password" autocomplete="current-password" required><button class="primary" type="submit">Unlock dashboard</button></form><div id="login-error" class="error-text"></div>
+    </div>
+  </div>
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>Sentinel</strong><span>AI workspace</span></div></div>
+      <button id="new-chat" class="new-chat"><span>＋</span> New conversation</button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="navigation"><button class="nav-item active" data-view="chat"><span>◉</span> Chat</button><button class="nav-item" data-view="executions"><span>▤</span> Executions</button><button class="nav-item" data-view="approvals"><span>◇</span> Approvals <b id="approval-count" class="badge hidden">0</b></button><button class="nav-item" data-view="monitoring"><span>⌁</span> System monitoring</button></nav>
+      <div class="conversation-heading"><span>CONVERSATIONS</span></div><div id="session-list" class="session-list"></div>
+      <div class="sidebar-bottom"><div class="local-indicator"><i></i> Local session</div><button id="logout" class="quiet">Sign out</button></div>
+    </aside>
+    <main class="main-area"><header class="topbar"><div><span class="eyebrow">SENTINEL AI /</span> <span id="view-title">Chat</span></div><div class="topbar-right"><span class="secure-pill">● Guardrails active</span><span id="clock"></span></div></header>
+      <section id="chat-view" class="view chat-view"><div class="chat-wrap"><div id="chat-messages" class="chat-messages"><div class="welcome"><div class="welcome-icon">✳</div><p class="eyebrow">SENTINEL AI</p><h1>What can I help you with?</h1><p class="muted">Ask a question, plan a task, or work with your connected tools.</p></div></div><form id="chat-form" class="composer"><textarea id="message-input" rows="1" maxlength="5000" placeholder="Message Sentinel AI…" required></textarea><div class="composer-bottom"><span>Sentinel checks permissions and approvals before protected actions.</span><button class="send-button" type="submit" aria-label="Send message">↑</button></div></form><div class="composer-note">AI responses can be imperfect. Verify important information.</div></div></section>
+      <section id="executions-view" class="view hidden"><div class="page-content"><div class="page-heading"><div><p class="eyebrow">OPERATIONS</p><h1>Executions</h1><p class="muted">Persisted task runs and live dashboard requests.</p></div><button class="secondary" data-refresh="executions">Refresh</button></div><div id="execution-cards" class="execution-list"></div></div></section>
+      <section id="approvals-view" class="view hidden"><div class="page-content"><div class="page-heading"><div><p class="eyebrow">HUMAN IN THE LOOP</p><h1>Approvals</h1><p class="muted">Review exact requested arguments. Decisions resume Sentinel's guarded workflow.</p></div><button class="secondary" data-refresh="approvals">Refresh</button></div><div id="approval-list" class="approval-list"></div></div></section>
+      <section id="monitoring-view" class="view hidden"><div class="page-content"><div class="page-heading"><div><p class="eyebrow">SYSTEM</p><h1>Monitoring</h1><p class="muted">Health and metrics read from Sentinel's local SQLite store.</p></div><button class="secondary" data-refresh="monitoring">Refresh</button></div><div id="monitoring-content"></div></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden"></div><script src="/app.js" defer></script>
+</body></html>

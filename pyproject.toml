@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-ai"
+version = "0.1.0"
+description = "Risk-aware autonomous AI agent with human-in-the-loop guardrails"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.0,<2.0",
+    "langchain-google-genai>=4.0,<5.0",
+    "langchain-openai>=1.0,<2.0",
+    "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sentinel_ai = ["dashboard/web/*.html", "dashboard/web/*.css", "dashboard/web/*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
